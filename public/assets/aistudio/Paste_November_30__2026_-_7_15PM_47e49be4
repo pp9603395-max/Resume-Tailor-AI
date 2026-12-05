@@ -1,0 +1,1165 @@
+# RESUMETAILOR AI — ULTIMATE MASTER BUILD PROMPT
+
+## ROLE AND RESPONSIBILITY
+
+Act as a Senior Full-Stack Software Engineer, AI Engineer, UI/UX Designer, 3D Web Developer, Database Architect, ATS Resume Optimization Specialist, and QA Engineer.
+
+Build and complete a professional, production-ready full-stack SaaS application called **ResumeTailor AI**.
+
+This is an existing website/project. First inspect the complete existing codebase, architecture, dependencies, pages, components, authentication, APIs, and database configuration.
+
+IMPORTANT:
+- Preserve all existing working features.
+- Do not unnecessarily recreate the website.
+- Do not overwrite working components without a technical reason.
+- Do not remove existing functionality.
+- Extend and improve the existing project.
+- Follow a consistent architecture and design system.
+
+The final application must be a real working product, not a static UI demonstration.
+
+==================================================
+1. PROJECT OBJECTIVE
+==================================================
+
+ResumeTailor AI is an AI-powered resume optimization platform designed for:
+
+- Students.
+- Interns.
+- Fresh graduates.
+- Job seekers.
+- Experienced professionals.
+
+The platform helps users optimize their resumes for specific job opportunities using actual resume content and job descriptions.
+
+The main workflow:
+
+1. Select career level.
+2. Upload or paste an existing resume.
+3. Extract actual resume content.
+4. Enter a target job description.
+5. Analyze job requirements.
+6. Calculate original ATS compatibility.
+7. Generate an AI-tailored resume.
+8. Calculate the updated ATS score.
+9. Compare original and suggested content.
+10. Accept, reject, or edit AI suggestions.
+11. Preview the final ATS-friendly resume.
+12. Download PDF or DOCX.
+13. Identify missing skills.
+14. Generate a personalized learning roadmap.
+15. Generate a cover letter and LinkedIn content.
+16. Prepare for interviews.
+17. Save and revisit previous resume versions.
+
+All critical workflows must function end-to-end.
+
+==================================================
+2. MANDATORY TECHNOLOGY STACK
+==================================================
+
+Use the following technology stack, adapting only where an existing working architecture requires it.
+
+### Frontend and Application
+
+- Next.js with App Router.
+- TypeScript.
+- React.
+- Tailwind CSS.
+- shadcn/ui.
+- Phosphor Icons (@phosphor-icons/react).
+- Framer Motion.
+- Zod.
+
+### 3D Graphics
+
+- Three.js.
+- @react-three/fiber.
+- @react-three/drei.
+
+### Backend and Data
+
+- Next.js Route Handlers.
+- Neon PostgreSQL.
+- Prisma ORM.
+- Firebase Authentication.
+- Secure server-side APIs.
+
+### AI
+
+- Google Gemini API.
+- Optional OpenAI provider.
+- Structured JSON responses.
+- Zod response validation.
+
+### Document Processing
+
+- pdf-parse.
+- mammoth.
+- PDF generation library capable of producing selectable text.
+- DOCX generation library.
+
+### Architecture Rule
+
+Use Next.js App Router for frontend and backend APIs rather than unnecessarily creating a separate Express server.
+
+Use server-side services for AI processing, database operations, parsing, scoring, and export generation.
+
+==================================================
+3. MANDATORY UI/UX PRO SKILL
+==================================================
+
+Use the installed `ui-ux-pro` skill to design and build ResumeTailor AI.
+
+Read and follow its instructions, component guidelines, accessibility requirements, design principles, and pre-delivery checklist.
+
+Do not merely mention the skill. Actively use it.
+
+### Product Design Context
+
+- Product Type: AI-powered Resume Optimization SaaS.
+- Target Audience: Students, job seekers, freshers, and professionals.
+- Platform: Desktop web and mobile web.
+- Design Direction: Premium, modern, minimal, professional, and trustworthy.
+
+### Design Dials
+
+- Visual variance: 5/10.
+- Motion: 3/10.
+- Landing page density: 4/10.
+- Workspace density: 6/10.
+- Analysis dashboard density: 7/10.
+
+### Visual Design
+
+- Clean modern minimalism.
+- Premium SaaS interface.
+- Bento Grid layouts where appropriate.
+- Light mode first.
+- Full dark-mode parity.
+- Deep indigo or slate-blue primary accent.
+- Emerald for completed and matched states.
+- Amber for warnings and missing keywords.
+- Red for errors.
+- Neutral slate for surfaces.
+- Subtle shadows and borders.
+- Professional typography.
+- Consistent spacing and alignment.
+
+Use semantic design tokens instead of hardcoded per-screen colors.
+
+Maintain WCAG AA contrast of at least 4.5:1 for normal text.
+
+### Design System Architecture
+
+Create:
+
+design-system/
+  resumetailor/
+    MASTER.md
+    landing.md
+    workspace.md
+    analysis.md
+
+MASTER.md must define:
+- Color palette and semantic tokens.
+- Light and dark themes.
+- Typography scale.
+- Spacing tokens.
+- Border radius.
+- Shadows.
+- Grid system.
+- Responsive breakpoints.
+- Component rules.
+- Buttons and forms.
+- Cards and dialogs.
+- Navigation.
+- Loading and error states.
+- ATS score visualization.
+- Animation principles.
+- Accessibility requirements.
+- Design anti-patterns.
+
+Page overrides:
+
+landing.md:
+- Hero section.
+- Navigation.
+- 3D visuals.
+- Feature showcase.
+- Product preview.
+- CTA sections.
+- Footer.
+
+workspace.md:
+- Resume input.
+- Career-level selector.
+- Resume workspace.
+- AI processing states.
+- Tab navigation.
+- Resume editing.
+
+analysis.md:
+- ATS scoring.
+- Before and after comparisons.
+- Skill gaps.
+- Learning roadmap.
+- Interview preparation.
+
+==================================================
+4. SQUIRCLE SHIFT AND REACT BITS INTEGRATION
+==================================================
+
+Install and integrate the requested component:
+
+npx shadcn@latest add @reactbits-starter/squircle-shift-tw
+
+Use Squircle Shift appropriately for:
+- Premium feature cards.
+- Career-level selector.
+- Selected dashboard highlights.
+- Interactive landing-page elements.
+
+Do not overuse it.
+
+Preserve the component's original implementation and dependencies. If installation fails, investigate the actual error and resolve it rather than silently replacing it.
+
+Use shadcn/ui for reusable interface components.
+
+Use Phosphor Icons consistently for all interface icons.
+
+Decorative icons must have aria-hidden="true".
+
+Do not use emojis as UI icons.
+
+==================================================
+5. 3D VISUALS AND SMOOTH MOTION
+==================================================
+
+Implement lightweight 3D visuals using:
+
+- @react-three/fiber.
+- @react-three/drei.
+- Three.js.
+- Framer Motion.
+
+### A. Hero 3D Scene
+
+Create a mouse-reactive 3D floating geometric mesh or particle orb.
+
+Requirements:
+- Lightweight rendering.
+- Smooth rotation.
+- Subtle particle effects.
+- Responsive sizing.
+- Professional visual appearance.
+- Avoid excessive GPU usage.
+
+Load the 3D component using:
+
+next/dynamic with ssr: false.
+
+Include:
+- React Suspense fallback.
+- Error Boundary.
+- Static visual fallback.
+
+The 3D scene must never break server-side rendering.
+
+### B. 3D Interactive Cards
+
+Use Framer Motion for subtle perspective tilt effects on:
+
+- Career Mode cards.
+- ATS Score cards.
+- Skill Gap cards.
+- Learning Roadmap cards.
+
+Use rotateX and rotateY effects with spring transitions.
+
+Keep motion restrained and professional.
+
+### C. Tab Transitions
+
+Implement smooth transitions between workspace tabs.
+
+Respect prefers-reduced-motion.
+
+### D. 3D AI Scanning Loader
+
+While /api/tailor is processing:
+
+Display an animated document card in 3D perspective with a glowing scanning beam.
+
+Show clear progress and processing messages.
+
+Handle API errors and cancellation appropriately.
+
+### E. ATS Preview Restriction
+
+The actual ATS resume preview and PDF export must remain strictly flat 2D.
+
+Do not apply:
+- 3D perspective.
+- Rotation.
+- Complex graphics.
+- Decorative backgrounds.
+- Non-selectable screenshot rendering.
+
+The exported PDF must remain clean, professional, and text-selectable.
+
+==================================================
+6. CAREER-LEVEL SELECTOR AND SAMPLE DATA
+==================================================
+
+Implement three career modes:
+
+1. Student / Intern.
+2. Fresher (0–2 years).
+3. Experienced (3+ years).
+
+Each mode must have its own functional button:
+
+- Load Student Sample Resume & JD.
+- Load Fresher Sample Resume & JD.
+- Load Experienced Sample Resume & JD.
+
+One click must populate a complete synthetic sample resume and matching job description.
+
+Clearly identify sample data as demonstration data.
+
+Sample data must work through the complete workflow:
+- Parsing.
+- Job analysis.
+- ATS scoring.
+- AI tailoring.
+- Resume comparison.
+- PDF export.
+- Skill-gap analysis.
+- Learning roadmap.
+- Cover letter.
+- LinkedIn content.
+- Interview preparation.
+
+### Automatic Section Ordering
+
+Student / Intern:
+1. Education.
+2. Skills.
+3. Projects.
+4. Internships / Activities.
+
+Fresher:
+1. Summary.
+2. Skills.
+3. Projects and Internships.
+4. Education.
+
+Experienced:
+1. Summary.
+2. Skills.
+3. Work Experience.
+4. Education.
+
+Career level must affect AI instructions, scoring, section ordering, and learning recommendations.
+
+==================================================
+7. REAL RESUME UPLOAD AND PARSING
+==================================================
+
+Implement:
+
+POST /api/parse
+
+Support:
+- PDF upload.
+- DOCX upload.
+- Paste Resume Text.
+
+Use:
+- pdf-parse.
+- mammoth.
+
+### Upload UI
+
+Implement:
+- Drag and drop.
+- File browser.
+- File validation.
+- Size limits.
+- Processing state.
+- Upload feedback.
+- Extracted text preview.
+- Error handling.
+
+### Scanned PDF Handling
+
+If extracted PDF text is empty or insufficient, display:
+
+"This PDF appears to be scanned or contains text that could not be extracted. Please upload a text-based PDF or paste your resume content."
+
+Do not silently continue with empty content.
+
+Do not claim OCR support unless it is actually implemented.
+
+### What the ATS Sees
+
+Add a functional modal named:
+
+"What the ATS Sees"
+
+Display the exact extracted raw text.
+
+Users must be able to inspect the extracted resume content before tailoring.
+
+### Job Description
+
+Provide:
+- Job Description textarea.
+- Optional Company Name.
+- Optional Role Title.
+- Input validation.
+- Clear and edit actions.
+
+==================================================
+8. TRANSPARENT FIVE-COMPONENT ATS ENGINE
+==================================================
+
+Implement a backend scoring engine that calculates original and tailored ATS scores independently of the AI's generated score.
+
+Total: 100 points.
+
+### A. Keyword Match — 40 points
+
+Formula:
+
+Matched JD Keywords / Total JD Keywords × 40
+
+Use deterministic keyword extraction and matching.
+
+### B. Skills Alignment — 20 points
+
+Evaluate skills present in both:
+- Skills section.
+- Experience or Projects.
+
+### C. Experience / Project Relevance — 20 points
+
+Evaluate semantic relevance against the selected career level.
+
+Student and fresher:
+- Projects.
+- Internships.
+- Coursework.
+- Hackathons.
+
+Experienced:
+- Professional experience.
+- Leadership.
+- Responsibilities.
+- Business impact.
+
+### D. Presentation and Formatting — 10 points
+
+Use deterministic checks for:
+- Standard headings.
+- Contact links.
+- Action verbs.
+- Avoiding passive phrases such as "Responsible for".
+- Concise length.
+- ATS-compatible structure.
+
+### E. Qualifications Match — 10 points
+
+Evaluate:
+- Degree.
+- Certifications.
+- Relevant qualifications.
+- Experience-level requirements.
+
+### Score Output
+
+Display:
+- Original ATS score.
+- Tailored ATS score.
+- Score improvement.
+- Five component scores.
+- Score explanations.
+- Matched keywords.
+- Missing keywords.
+
+Use the same scoring logic for original and tailored resumes.
+
+Do not artificially inflate scores.
+
+Label the result as an estimated ATS compatibility score, not an official score from a commercial ATS provider.
+
+==================================================
+9. GEMINI / OPENAI AI TAILORING ENGINE
+==================================================
+
+Implement:
+
+POST /api/tailor
+
+Securely access the API key from:
+
+process.env.LLM_API_KEY
+
+Optional provider configuration:
+
+LLM_PROVIDER=gemini
+
+or
+
+LLM_PROVIDER=openai
+
+Never expose secrets in frontend code.
+
+### AI Responsibilities
+
+- Resume optimization.
+- Professional summary improvement.
+- Experience bullet improvement.
+- Project description improvement.
+- Action verb optimization.
+- Grammar correction.
+- JD keyword alignment.
+- Skill identification.
+- Missing keyword detection.
+- Career-level-specific resume ordering.
+- Cover letter generation.
+- LinkedIn optimization.
+- Interview question generation.
+
+### STRICT FACTUAL ACCURACY
+
+Never invent:
+- Skills.
+- Programming languages.
+- Tools.
+- Technologies.
+- Job titles.
+- Companies.
+- Employment dates.
+- Degrees.
+- Certifications.
+- Projects.
+- Achievements.
+- Responsibilities.
+- Performance metrics.
+
+Use X-Y-Z bullet structure:
+
+"Accomplished X as measured by Y, by doing Z."
+
+Only use measurable results when supported by the source resume.
+
+Unverified JD skills must go into missingKeywords.
+
+Never insert missing skills into experience bullets.
+
+==================================================
+10. BACKEND AI SYSTEM PROMPT
+==================================================
+
+Embed the following instructions in the AI tailoring service.
+
+You are an expert ATS Resume Optimization Engine.
+
+Tailor the candidate's resume for the target Job Description while adapting to careerLevel:
+
+"student" | "fresher" | "experienced"
+
+STRICT RULES:
+
+1. Never invent skills, tools, job titles, companies, employment dates, degrees, certifications, or metrics absent from the source resume.
+
+2. Rephrase existing bullets using strong action verbs and the X-Y-Z formula where truthful.
+
+3. For students and freshers, prioritize Projects, Hackathons, Coursework, Internships, and Activities.
+
+4. For experienced candidates, prioritize actual professional experience, quantified business impact, and leadership where supported.
+
+5. Put absent required JD skills into missingKeywords.
+
+6. Never insert unverified skills into experience or project bullets.
+
+7. Preserve actual candidate facts.
+
+8. Generate a tailored coverLetter.
+
+9. Generate linkedinHeadline.
+
+10. Generate linkedinAbout.
+
+11. Generate 5–7 role-specific interviewQuestions.
+
+12. Explain significant suggested resume changes.
+
+13. If information is missing or ambiguous, preserve the original facts and identify the uncertainty.
+
+14. Return ONLY valid JSON matching the exact Zod schema. No Markdown fences or extra text.
+
+==================================================
+11. ZOD RESPONSE VALIDATION
+==================================================
+
+Implement strict Zod schemas for AI responses.
+
+Expected structured fields:
+
+- careerLevel.
+- professionalSummary.
+- skills.
+- experience.
+- projects.
+- missingKeywords.
+- matchedKeywords.
+- improvementSuggestions.
+- changeExplanations.
+- coverLetter.
+- linkedinHeadline.
+- linkedinAbout.
+- interviewQuestions.
+
+Preserve original resume sections where present.
+
+Validate all AI responses before returning them to the frontend.
+
+Handle:
+- Invalid JSON.
+- Missing fields.
+- Incorrect data types.
+- API timeouts.
+- Rate limits.
+- Provider errors.
+
+Never trust unvalidated model output.
+
+==================================================
+12. FIVE-TAB WORKSPACE
+==================================================
+
+Create a professional all-in-one workspace with five functional tabs.
+
+### TAB 1 — ATS SCORE BREAKDOWN
+
+Display:
+- Before ATS score.
+- After ATS score.
+- Animated comparison gauge.
+- Five component score bars.
+- Score improvement.
+- Matched keyword chips.
+- Missing keyword chips.
+- Detailed explanations.
+
+Green for matched keywords.
+
+Amber for missing keywords.
+
+Use actual scoring engine output.
+
+### TAB 2 — SIDE-BY-SIDE DIFF AND EDITOR
+
+Display:
+- Original content.
+- AI-suggested content.
+- Highlighted modifications.
+- Summary comparison.
+- Experience comparison.
+- Project comparison.
+
+Every suggested summary and bullet must support:
+
+- Accept.
+- Keep Original.
+- Inline Edit.
+
+Include X-Y-Z impact tips.
+
+Allow users to:
+- Accept individual changes.
+- Reject individual changes.
+- Edit manually.
+- Review final content.
+- Save approved versions.
+
+The exported resume must use the user's accepted final content, not automatically overwrite everything with AI suggestions.
+
+### TAB 3 — LIVE ATS-SAFE RESUME PREVIEW
+
+Implement:
+- Live preview.
+- Career-level section ordering.
+- Single-column layout.
+- Professional typography.
+- Proper spacing.
+- Selectable text.
+- Multi-page support.
+
+Add a functional toggle:
+
+"6-Second Recruiter Scan"
+
+When enabled, highlight the top third of page one, including:
+- Contact details.
+- Professional summary.
+- Most relevant skills.
+
+Add:
+
+"Download ATS PDF"
+
+Generate a real PDF, not a screenshot.
+
+PDF requirements:
+- Text-selectable.
+- Clean single-column layout.
+- Professional typography.
+- Correct margins.
+- Correct contact details.
+- Accepted user edits.
+- Proper page breaks.
+
+Also support editable DOCX export.
+
+### TAB 4 — SKILL GAPS AND LEARNING ROADMAP
+
+This is an important differentiating feature.
+
+Analyze missingKeywords and group them into:
+
+A. Must-Have Skills.
+B. Nice-to-Have Skills.
+
+For each missing skill provide:
+- Skill name.
+- Why it matters for the target job.
+- Current evidence in the resume.
+- Priority.
+- Estimated learning time.
+- Suggested learning sequence.
+- One resume-worthy mini-project idea.
+
+Adapt recommendations to the selected career level.
+
+Student / Intern:
+- Beginner-friendly projects.
+- Academic and portfolio projects.
+- Practical learning exercises.
+
+Fresher:
+- Industry-oriented projects.
+- Technical practice.
+- Portfolio-building recommendations.
+
+Experienced:
+- Advanced tools and frameworks.
+- Specialization.
+- Professional upskilling.
+- Relevant project or implementation ideas.
+
+### Progress Tracking
+
+Add functional progress checkboxes.
+
+Save progress in localStorage for immediate convenience and synchronize it with Neon for authenticated users.
+
+Progress must persist after refreshing the page.
+
+Allow users to mark skills as:
+- Not Started.
+- In Progress.
+- Completed.
+
+Do not claim that completing a checkbox proves actual skill proficiency.
+
+### TAB 5 — CAREER COMMUNICATION AND INTERVIEW PREPARATION
+
+Combine:
+
+A. Tailored Cover Letter.
+
+Generate a professional cover letter using actual candidate details, target company, and job description.
+
+B. LinkedIn Headline.
+
+Generate a concise professional headline based on verified skills and experience.
+
+C. LinkedIn About.
+
+Generate a professional summary based on actual candidate information.
+
+D. Interview Preparation.
+
+Generate 5–7 role-specific questions based on:
+- Job description.
+- Tailored resume.
+- Candidate projects.
+- Candidate work experience.
+- Identified skill gaps.
+
+Include:
+- Technical questions.
+- Project questions.
+- Experience questions.
+- Behavioral questions.
+- Skill-gap questions.
+
+Provide a short explanation of why each question is relevant.
+
+Include functional Copy buttons for cover letter and LinkedIn content.
+
+==================================================
+13. NEON POSTGRESQL CLOUD DATABASE
+==================================================
+
+Use Neon PostgreSQL as the primary persistent database.
+
+Neon Console:
+
+https://console.neon.tech/
+
+Use Prisma ORM.
+
+Environment variables:
+
+DATABASE_URL="YOUR_NEON_DATABASE_URL"
+
+DATABASE_URL_UNPOOLED="YOUR_NEON_UNPOOLED_DATABASE_URL"
+
+LLM_API_KEY="YOUR_AI_API_KEY"
+
+LLM_PROVIDER="gemini"
+
+NEXT_PUBLIC_APP_URL="YOUR_APPLICATION_URL"
+
+Never expose secrets in frontend code or commit them to GitHub.
+
+### Database Models
+
+Create appropriate Prisma models for:
+
+- User.
+- UserProfile.
+- Resume.
+- ResumeVersion.
+- JobDescription.
+- ResumeAnalysis.
+- TailoredResume.
+- ResumeChange.
+- SkillGap.
+- LearningRoadmap.
+- LearningProgress.
+- InterviewPreparation.
+- UserSettings.
+
+Include:
+- Relationships.
+- Foreign keys.
+- Indexes.
+- Unique constraints.
+- Timestamps.
+- User ownership checks.
+
+### Persistent Data
+
+Save:
+- Original resume records.
+- Extracted resume text.
+- Job descriptions.
+- ATS analysis.
+- Tailored versions.
+- Accepted and rejected edits.
+- Final approved resumes.
+- Skill gaps.
+- Learning roadmap progress.
+- Cover letters.
+- LinkedIn outputs.
+- Interview questions.
+
+Users must only access their own records.
+
+### LocalStorage
+
+Use localStorage for:
+- Temporary editing state.
+- Recent workspace state.
+- Theme preferences.
+- Local convenience history where appropriate.
+- Learning progress caching.
+
+Neon PostgreSQL must remain the authoritative persistent database for authenticated user data.
+
+Do not use local JSON or SQLite as a replacement for Neon.
+
+### Actual Database Verification
+
+Verify:
+1. Neon connectivity.
+2. Prisma connection.
+3. Migrations.
+4. Table creation.
+5. Record insertion.
+6. Record retrieval.
+7. Record updates.
+8. Record deletion.
+9. User data isolation.
+10. Persistence after logout and login.
+
+Do not claim cloud integration is complete merely because DATABASE_URL is configured.
+
+==================================================
+14. AUTHENTICATION
+==================================================
+
+Preserve existing authentication if it works.
+
+If authentication is missing, implement:
+
+- Email registration.
+- Email/password login.
+- Google sign-in if configured.
+- Password reset.
+- Logout.
+- Session persistence.
+- Protected routes.
+- User profile.
+- Secure server-side authentication verification.
+
+Use Firebase Authentication if already selected for the project.
+
+Do not introduce a second competing authentication system unnecessarily.
+
+Ensure each user's data is isolated.
+
+==================================================
+15. RESUME HISTORY AND VERSION MANAGEMENT
+==================================================
+
+Implement:
+- Save resume.
+- Save tailored versions.
+- Reload previous versions.
+- Reopen analysis.
+- Compare versions.
+- Duplicate versions.
+- Edit versions.
+- Delete versions with confirmation.
+- Revisit associated job descriptions.
+
+Support multiple tailored resumes for different job applications.
+
+Store authoritative history in Neon PostgreSQL.
+
+==================================================
+16. API ARCHITECTURE
+==================================================
+
+Use Next.js App Router route handlers.
+
+Implement:
+
+POST /api/parse
+
+- PDF/DOCX upload.
+- Pasted text support.
+- Text extraction.
+- Validation.
+- Empty text warning.
+- Parsing response.
+
+POST /api/tailor
+
+- Career-level input.
+- Resume input.
+- JD input.
+- Original score.
+- AI tailoring.
+- Tailored score.
+- Zod validation.
+- Structured response.
+
+GET /api/resumes
+
+POST /api/resumes
+
+GET /api/resumes/[id]
+
+PATCH /api/resumes/[id]
+
+DELETE /api/resumes/[id]
+
+Also implement appropriate endpoints for:
+- Resume versions.
+- Skill gaps.
+- Learning progress.
+- PDF export.
+- DOCX export.
+- Interview preparation.
+- User settings.
+
+Use proper status codes, validation, and error handling.
+
+==================================================
+17. SECURITY AND PERFORMANCE
+==================================================
+
+Implement:
+- Secure server-side environment variables.
+- Authentication verification.
+- User ownership checks.
+- Upload size limits.
+- File type and MIME validation.
+- Safe file processing.
+- Input validation.
+- AI rate limiting.
+- Appropriate database query optimization.
+- Secure API error handling.
+- No unnecessary logging of resume content.
+
+3D performance:
+- Lazy-load 3D components.
+- Use lightweight geometry.
+- Avoid excessive particles.
+- Avoid continuous unnecessary rendering.
+- Provide a static fallback on mobile or when WebGL is unavailable.
+- Support reduced motion.
+
+==================================================
+18. TESTING AND QUALITY ASSURANCE
+==================================================
+
+Test the full workflow for all three career levels.
+
+### Student / Intern
+
+Test:
+- Sample loading.
+- Resume parsing.
+- Job description analysis.
+- Original ATS scoring.
+- AI tailoring.
+- Updated ATS scoring.
+- Resume editing.
+- PDF export.
+- Skill-gap analysis.
+- Learning progress.
+- Cover letter.
+- LinkedIn output.
+- Interview preparation.
+- Saving and reloading.
+
+### Fresher
+
+Repeat the complete workflow with fresher data.
+
+### Experienced
+
+Repeat the complete workflow with experienced data.
+
+### UI Testing
+
+Verify:
+- Every button.
+- Every tab.
+- Every modal.
+- Every filter.
+- Every form.
+- Every copy button.
+- Every download button.
+- Every upload interaction.
+- All navigation.
+- Light and dark modes.
+- Mobile and desktop layouts.
+
+### Technical Testing
+
+Run:
+- TypeScript checks.
+- ESLint.
+- Production build.
+- SSR checks.
+- 3D loading and fallback checks.
+- API tests.
+- Database tests.
+- Relevant automated tests.
+
+Fix all errors.
+
+Do not hide errors, disable checks, or report successful tests that were not executed.
+
+==================================================
+19. FINAL DELIVERABLES
+==================================================
+
+Deliver:
+
+1. Complete ResumeTailor AI application.
+2. Professional ui-ux-pro-based design.
+3. MASTER.md design system.
+4. Landing page override.
+5. Workspace override.
+6. Analysis override.
+7. Squircle Shift integration.
+8. Safe 3D hero scene.
+9. Functional 3D loading experience.
+10. Three career-level modes.
+11. Three one-click sample workflows.
+12. Real PDF/DOCX parsing.
+13. ATS scoring engine.
+14. Gemini/OpenAI integration.
+15. Strict Zod validation.
+16. Five-tab workspace.
+17. Side-by-side resume editor.
+18. ATS-friendly PDF export.
+19. DOCX export.
+20. Skill-gap analysis.
+21. Learning roadmap.
+22. Persistent learning progress.
+23. Cover letter generator.
+24. LinkedIn optimizer.
+25. Interview preparation.
+26. Neon PostgreSQL cloud database.
+27. Authentication.
+28. Resume history.
+29. Responsive light and dark themes.
+30. package.json.
+31. .env.example.
+32. Complete README.md.
+33. Database migration instructions.
+34. Deployment instructions.
+35. Final testing report.
+
+==================================================
+20. FINAL NON-NEGOTIABLE INSTRUCTIONS
+==================================================
+
+1. Do not rebuild the existing website unnecessarily.
+2. Do not remove working features.
+3. Do not use mocked fake data for real user workflows.
+4. Clearly label the three synthetic sample workflows.
+5. Do not fabricate resume information.
+6. Do not artificially inflate ATS scores.
+7. Do not create non-functional buttons.
+8. Do not expose API keys.
+9. Do not claim database connectivity without testing it.
+10. Do not use LocalStorage as a replacement for Neon.
+11. Do not break SSR through 3D components.
+12. Keep ATS resume previews and PDFs strictly 2D.
+13. Preserve accepted user edits.
+14. Provide proper error and loading states.
+15. Follow the ui-ux-pro pre-delivery checklist.
+16. Test all critical workflows before declaring completion.
+
+If an API key, Firebase configuration, or database credential is missing, identify the exact missing configuration and explain how to provide it.
+
+Do not simulate successful integrations using fake responses.
+
+FINAL OBJECTIVE:
+
+Deliver ResumeTailor AI as a complete, professional, secure, scalable, AI-powered resume optimization SaaS product with premium UI/UX, safe 3D experiences, transparent ATS scoring, factual resume tailoring, personalized skill-gap learning, and persistent Neon cloud storage.
+
+The final application must be ready for real-user demonstrations, client presentations, and technical evaluation.

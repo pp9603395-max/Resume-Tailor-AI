@@ -1,0 +1,6 @@
+{
+  "name": "ResumeTailor AI",
+  "description": "AI-powered ATS resume optimization platform with transparent five-component scoring, factual diff editing, ATS-safe PDF/DOCX export, skill-gap learning roadmaps, and interview preparation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

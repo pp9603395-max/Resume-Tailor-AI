@@ -1,0 +1,222 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable hardened primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidCareerLevel(val) {
+      return val is string && (val == 'student' || val == 'fresher' || val == 'experienced');
+    }
+
+    function isValidTheme(val) {
+      return val is string && (val == 'light' || val == 'dark');
+    }
+
+    function isValidSourceType(val) {
+      return val is string && (val == 'pdf' || val == 'docx' || val == 'paste' || val == 'sample');
+    }
+
+    function isValidLearningPriority(val) {
+      return val is string && (val == 'must-have' || val == 'nice-to-have');
+    }
+
+    function isValidLearningStatus(val) {
+      return val is string && (val == 'not_started' || val == 'in_progress' || val == 'completed');
+    }
+
+    function isValidApplicationStatus(val) {
+      return val is string && (
+        val == 'saved' || val == 'applied' || val == 'interviewing' || val == 'offer' || val == 'rejected'
+      );
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+          'uid', 'email', 'displayName', 'defaultCareerLevel', 'theme', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'email', 'displayName', 'defaultCareerLevel', 'theme', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && data.displayName is string && data.displayName.size() <= 120
+        && isValidCareerLevel(data.defaultCareerLevel)
+        && isValidTheme(data.theme)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSavedResume(data) {
+      return data.keys().hasAll([
+          'ownerId', 'title', 'careerLevel', 'companyName', 'roleTitle', 'fileName',
+          'sourceType', 'rawResumeText', 'jobDescription', 'originalAtsScore',
+          'tailoredAtsScore', 'originalAts', 'tailoredAts', 'tailoredData',
+          'userEdits', 'versionNumber', 'parentResumeId', 'isSample', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'title', 'careerLevel', 'companyName', 'roleTitle', 'fileName',
+          'sourceType', 'rawResumeText', 'jobDescription', 'originalAtsScore',
+          'tailoredAtsScore', 'originalAts', 'tailoredAts', 'tailoredData',
+          'userEdits', 'versionNumber', 'parentResumeId', 'isSample',
+          'applicationStatus', 'jobUrl', 'appliedDate', 'notes',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && isValidCareerLevel(data.careerLevel)
+        && data.companyName is string && data.companyName.size() <= 120
+        && data.roleTitle is string && data.roleTitle.size() <= 160
+        && data.fileName is string && data.fileName.size() <= 180
+        && isValidSourceType(data.sourceType)
+        && data.rawResumeText is string && data.rawResumeText.size() >= 1 && data.rawResumeText.size() <= 60000
+        && data.jobDescription is string && data.jobDescription.size() >= 1 && data.jobDescription.size() <= 30000
+        && data.originalAtsScore is number && data.originalAtsScore >= 0 && data.originalAtsScore <= 100
+        && data.tailoredAtsScore is number && data.tailoredAtsScore >= 0 && data.tailoredAtsScore <= 100
+        && data.originalAts is map
+        && data.tailoredAts is map
+        && data.tailoredData is map
+        && data.userEdits is map
+        && data.versionNumber is number && data.versionNumber >= 1 && data.versionNumber <= 999
+        && data.parentResumeId is string && data.parentResumeId.size() <= 128
+        && data.isSample is bool
+        && (!('applicationStatus' in data) || isValidApplicationStatus(data.applicationStatus))
+        && (!('jobUrl' in data) || (data.jobUrl is string && data.jobUrl.size() <= 500))
+        && (!('appliedDate' in data) || (data.appliedDate is string && data.appliedDate.size() <= 32))
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLearningProgress(data) {
+      return data.keys().hasAll([
+          'ownerId', 'skillKey', 'skillName', 'careerLevel', 'priority', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'skillKey', 'skillName', 'careerLevel', 'priority', 'status', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.skillKey is string && data.skillKey.size() >= 1 && data.skillKey.size() <= 128
+        && data.skillName is string && data.skillName.size() >= 1 && data.skillName.size() <= 120
+        && isValidCareerLevel(data.careerLevel)
+        && isValidLearningPriority(data.priority)
+        && isValidLearningStatus(data.status)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // 1. User Profiles (Strict PII isolation — owner only, never listable)
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow list: if false;
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidUserProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Update preferences or display name
+          incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'defaultCareerLevel', 'theme', 'updatedAt'])
+          ||
+          // Action: Sync verified email
+          incoming().diff(existing()).affectedKeys().hasOnly(['email', 'displayName', 'updatedAt'])
+        );
+      allow delete: if isVerifiedUser() && isValidId(userId) && request.auth.uid == userId;
+    }
+
+    // 2. Saved Resumes & Version History + Job Application Tracker (Strict per-user isolation)
+    match /resumes/{resumeId} {
+      allow get: if isSignedIn() && isValidId(resumeId) && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+      allow create: if isVerifiedUser()
+        && isValidId(resumeId)
+        && isValidSavedResume(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(resumeId)
+        && existing().ownerId == request.auth.uid
+        && isValidSavedResume(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Update user edits, title, and updated ATS score
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'userEdits', 'tailoredAtsScore', 'tailoredAts', 'updatedAt'
+          ])
+          ||
+          // Action: Update job application tracker fields (status, URL, applied date, notes)
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'applicationStatus', 'jobUrl', 'appliedDate', 'notes', 'updatedAt'
+          ])
+          ||
+          // Action: Re-run tailoring on an existing record
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'careerLevel', 'companyName', 'roleTitle', 'rawResumeText',
+            'jobDescription', 'originalAtsScore', 'tailoredAtsScore', 'originalAts',
+            'tailoredAts', 'tailoredData', 'userEdits', 'updatedAt'
+          ])
+        );
+      allow delete: if isVerifiedUser() && isValidId(resumeId) && existing().ownerId == request.auth.uid;
+    }
+
+    // 3. Skill-Gap Learning Roadmap Progress (Strict per-user isolation)
+    match /learningProgress/{progressId} {
+      allow get: if isSignedIn() && isValidId(progressId) && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+      allow create: if isVerifiedUser()
+        && isValidId(progressId)
+        && isValidLearningProgress(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(progressId)
+        && existing().ownerId == request.auth.uid
+        && isValidLearningProgress(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().skillKey == existing().skillKey
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Update learning status or metadata
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'priority', 'careerLevel', 'skillName', 'updatedAt'])
+        );
+      allow delete: if isVerifiedUser() && isValidId(progressId) && existing().ownerId == request.auth.uid;
+    }
+  }
+}

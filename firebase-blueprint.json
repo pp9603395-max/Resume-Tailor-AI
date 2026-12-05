@@ -1,0 +1,223 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile and workspace preferences strictly accessible only to the owning user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "defaultCareerLevel": {
+          "type": "string",
+          "enum": ["student", "fresher", "experienced"]
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "defaultCareerLevel", "theme", "createdAt", "updatedAt"]
+    },
+    "SavedResume": {
+      "title": "SavedResume",
+      "description": "A user-owned resume tailoring session, version history snapshot, ATS analysis, approved edits, skill gaps, cover letter, LinkedIn copy, and interview preparation.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "careerLevel": {
+          "type": "string",
+          "enum": ["student", "fresher", "experienced"]
+        },
+        "companyName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "roleTitle": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "fileName": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": ["pdf", "docx", "paste", "sample"]
+        },
+        "rawResumeText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60000
+        },
+        "jobDescription": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30000
+        },
+        "originalAtsScore": {
+          "type": "number"
+        },
+        "tailoredAtsScore": {
+          "type": "number"
+        },
+        "originalAts": {
+          "type": "object"
+        },
+        "tailoredAts": {
+          "type": "object"
+        },
+        "tailoredData": {
+          "type": "object"
+        },
+        "userEdits": {
+          "type": "object"
+        },
+        "versionNumber": {
+          "type": "number"
+        },
+        "parentResumeId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "isSample": {
+          "type": "boolean"
+        },
+        "applicationStatus": {
+          "type": "string",
+          "enum": ["saved", "applied", "interviewing", "offer", "rejected"]
+        },
+        "jobUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "appliedDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "careerLevel",
+        "companyName",
+        "roleTitle",
+        "fileName",
+        "sourceType",
+        "rawResumeText",
+        "jobDescription",
+        "originalAtsScore",
+        "tailoredAtsScore",
+        "originalAts",
+        "tailoredAts",
+        "tailoredData",
+        "userEdits",
+        "versionNumber",
+        "parentResumeId",
+        "isSample",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LearningProgress": {
+      "title": "LearningProgress",
+      "description": "User-owned skill-gap learning progress tracker synchronized across sessions.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "skillKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "skillName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "careerLevel": {
+          "type": "string",
+          "enum": ["student", "fresher", "experienced"]
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["must-have", "nice-to-have"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["not_started", "in_progress", "completed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "skillKey", "skillName", "careerLevel", "priority", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and workspace preferences strictly isolated to the owner."
+    },
+    "/resumes/{resumeId}": {
+      "schema": { "$ref": "#/entities/SavedResume" },
+      "description": "Saved tailored resumes, ATS analyses, user edits, cover letters, LinkedIn outputs, and interview prep versions."
+    },
+    "/learningProgress/{progressId}": {
+      "schema": { "$ref": "#/entities/LearningProgress" },
+      "description": "Skill-gap learning roadmap progress entries owned by authenticated users."
+    }
+  }
+}
