@@ -1,5 +1,6 @@
 # ResumeTailor AI
 
+APP URL:https://resume-tailor-ai-yruz.onrender.com/
 An AI-powered ATS resume optimization and career readiness platform for **Students / Interns**, **Freshers (0–2 years)**, and **Experienced Professionals (3+ years)**.
 
 ## Key Features
@@ -34,3 +35,4 @@ Copy `.env.example` and configure server-side secrets (never expose keys to clie
 - `npm run start` — Runs the production Express server (`server.ts`).
 - `npm run lint` — Runs TypeScript type-checking (`tsc --noEmit`).
 - `npm run lint:rules` — Runs `@firebase/eslint-plugin-security-rules` against `firestore.rules`.
+
